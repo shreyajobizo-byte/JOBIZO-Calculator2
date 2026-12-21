@@ -102,7 +102,7 @@ body:has(#gate:not([hidden])) #roles{display:none}
       <div class="f"><div class="lb"><label for="g_state">State <i>*</i></label></div><div class="box"><input id="g_state" type="text" autocomplete="address-level1" placeholder="Fills from pincode" required></div><div class="err" id="e_state"></div></div>
       <div class="f"><div class="lb"><label for="g_email">Work email <i>*</i></label></div><div class="box"><input id="g_email" type="email" autocomplete="email" placeholder="e.g. ravi@cityhospital.in" required></div><div class="err" id="e_email"></div></div>
     </div>
-    <button class="gbtn" type="submit" id="gsub">Open the calculator →</button>
+    <button class="gbtn" type="submit" id="gsub">Save details &amp; open calculator →</button>
     <p class="consent" id="gmsg" role="alert"></p>
   </form>
 </div></section>
@@ -115,12 +115,13 @@ body:has(#gate:not([hidden])) #roles{display:none}
 </div></header>
 
 <style>
-.inputs{margin-top:-42px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px 18px;align-items:end}
+.inputs{margin-top:-42px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px 20px;align-items:start}
+.inputs input[type=range]{margin:19px 0;display:block}
 @media(max-width:900px){.inputs{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:480px){.inputs{grid-template-columns:minmax(0,1fr)}.inputs .f{grid-column:auto!important}}
 .box select{flex:1;border:0;background:none;font:600 16px Inter,sans-serif;color:var(--ink);padding:10px 12px;min-height:44px;width:100%;cursor:pointer}
 .box select:focus{outline:none}
-.f .lb{display:flex;justify-content:space-between;gap:6px;font-size:13px;font-weight:600;color:var(--mut);margin-bottom:7px}
+.f .lb{display:flex;justify-content:space-between;align-items:center;gap:6px;font-size:13px;font-weight:600;color:var(--mut);margin-bottom:7px;min-height:22px;white-space:nowrap}
 .f .lb b{color:var(--teal);font:700 14px "Inter Tight",sans-serif}
 .box{display:flex;align-items:center;border:1px solid var(--rule);border-radius:9px;background:var(--bg)}
 .box span{padding-left:12px;color:var(--mut);font-weight:600}
@@ -128,6 +129,7 @@ body:has(#gate:not([hidden])) #roles{display:none}
 .box input{flex:1;border:0;background:none;font:600 16px Inter,sans-serif;color:var(--ink);padding:10px 12px;min-height:44px;width:100%}
 .box input:focus{outline:none}.box:focus-within{border-color:var(--teal)}
 .box:has(input:disabled){opacity:.55}
+.box:has(input[readonly]){background:var(--soft);border-color:transparent}.box input[readonly]{color:var(--teal);font-weight:700;cursor:default}
 input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:6px;border-radius:9px;margin:19px 0;background:linear-gradient(var(--teal),var(--teal)) 0/var(--p,50%) 100% no-repeat,var(--rule)}
 input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;border-radius:50%;background:#fff;border:3px solid var(--teal);box-shadow:0 1px 4px rgb(0 0 0/.2);cursor:pointer}
 input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;background:#fff;border:3px solid var(--teal);cursor:pointer}
@@ -140,11 +142,11 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;bac
 </style>
 <form class="wrap" onsubmit="return false" id="form">
 <div class="card inputs">
-  <div class="f" style="grid-column:span 2"><div class="lb"><span class="lw"><label for="hosp">Hospital name</label><button type="button" class="info" aria-label="About Hospital name" data-tip="Shown on your savings estimate.">i</button></span></div><div class="box"><input type="text" id="hosp" placeholder="Enter hospital name" autocomplete="organization"></div></div>
-  <div class="f" style="grid-column:span 2"><div class="lb"><span class="lw"><label for="pt">Professional type</label><button type="button" class="info" aria-label="About Professional type" data-tip="Choose the role you want to staff. The salary fills in with the industry average for that role; you can change it.">i</button></span></div><div class="box"><select id="pt"><option value="nurse" data-sal="25000">Staff Nurse (GNM / B.Sc)</option><option value="icu" data-sal="35000">ICU / Critical Care Nurse</option><option value="mo" data-sal="75000">Medical Officer / RMO (MBBS)</option><option value="tech" data-sal="20000">Technician (Lab / OT / Radiology)</option><option value="pharm" data-sal="20000">Pharmacist</option><option value="physio" data-sal="25000">Physiotherapist</option><option value="front" data-sal="18000">Front Office / Admin</option><option value="gda" data-sal="14000">GDA / Ward Attendant</option></select></div></div>
+  <div class="f" style="grid-column:span 2"><div class="lb"><span class="lw"><label for="hosp">Hospital name</label><button type="button" class="info" aria-label="About Hospital name" data-tip="Taken from your details. To change it, use Change details at the top.">i</button></span></div><div class="box"><input type="text" id="hosp" readonly tabindex="-1" placeholder="Enter hospital name" autocomplete="organization"></div></div>
+  <div class="f" style="grid-column:span 2"><div class="lb"><span class="lw"><label for="pt">Professional type</label><button type="button" class="info" aria-label="About Professional type" data-tip="Type the role you want to staff, e.g. Staff Nurse, ICU Nurse, RMO, Technician. The salary fills in with the industry average for that role; you can change it.">i</button></span></div><div class="box"><input type="text" id="pt" value="Staff Nurse" placeholder="e.g. Staff Nurse, ICU Nurse, RMO, Technician" autocomplete="off"></div></div>
   <div class="f"><div class="lb"><span class="lw"><label for="n">Number of staff</label><button type="button" class="info" aria-label="About Number of staff" data-tip="How many staff of this type you need on your roster.">i</button></span></div><div class="box"><input type="number" id="n" value="60" min="1" step="1"></div></div>
   <div class="f"><div class="lb"><span class="lw"><label for="sal">Salary / month</label><button type="button" class="info" aria-label="About Salary / month" data-tip="Industry-average monthly salary for the selected role, filled in automatically. Change it to what you pay. A Jobizo Monthly Locum gets the same salary.">i</button></span></div><div class="box"><span>₹</span><input type="number" id="sal" value="25000" min="0" step="1000"></div></div>
-  <div class="f"><div class="lb"><span class="lw"><label for="ben">Benefits (PF, gratuity, insurance)</label><button type="button" class="info" aria-label="About Benefits (PF, gratuity, insurance)" data-tip="Employer PF, gratuity, bonus, ESI and health insurance as a % of salary. 15–20% is typical.">i</button></span></div><div class="box"><input type="number" id="ben" value="17" min="0" step="0.5"><span class="r">%</span></div></div>
+  <div class="f"><div class="lb"><span class="lw"><label for="ben">Benefits (% of salary)</label><button type="button" class="info" aria-label="About Benefits (PF, gratuity, insurance)" data-tip="Employer PF, gratuity, bonus, ESI and health insurance as a % of salary. 15–20% is typical.">i</button></span></div><div class="box"><input type="number" id="ben" value="17" min="0" step="0.5"><span class="r">%</span></div></div>
   <div class="f"><div class="lb"><span class="lw"><span>Overheads</span><button type="button" class="info" aria-label="About Overheads" data-tip="HR, payroll, admin, uniforms and training. Fixed at 10%, the industry average.">i</button></span><b>Fixed</b></div><div class="box fixed"><span>10% · industry average</span></div></div>
   <div class="f"><div class="lb"><span class="lw"><label for="lv">Leaves / month</label><button type="button" class="info" aria-label="About Leaves and absences" data-tip="Average days each staff member is away in a month: casual, sick and earned leave plus unplanned absences. Every one of these days has to be covered by someone else. Minimum 3 days.">i</button></span><b id="lvV">4 days</b></div><input type="range" id="lv" min="3" max="8" step="0.5" value="4"></div>
   <div class="f"><div class="lb"><span class="lw"><label for="at">Average tenure of staff</label><button type="button" class="info" aria-label="About Average tenure of staff" data-tip="How long a staff member stays with you before leaving, on average. Default is 5 months; change it to your hospital\'s own figure. Shorter tenure means more replacements.">i</button></span><b id="atV">5 months</b></div><input type="range" id="at" min="1" max="36" step="1" value="5"></div>
@@ -171,6 +173,20 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;bac
     <div><small>Lower staffing cost</small><div class="num" id="sP">–</div></div>
   </div>
   <div class="chips"><span>No PF, gratuity or insurance</span><span>Leaves and absences covered</span><span>No hiring or attrition cost</span></div>
+</section>
+
+<style>
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:18px}
+@media(max-width:700px){.stats{grid-template-columns:minmax(0,1fr)}}
+.stats .card{display:flex;gap:16px;align-items:center;padding:18px 22px}
+.stats b{flex:none;font:800 clamp(26px,3vw,32px)/1 "Inter Tight",sans-serif;color:var(--teal);white-space:nowrap}
+.stats span{font-size:14px;color:var(--mut);line-height:1.35}
+</style>
+<!-- Jobizo numbers: update these whenever they change -->
+<section class="wrap stats" aria-label="Jobizo in numbers">
+  <div class="card"><b>300+</b><span>hospitals and healthcare institutions staff with Jobizo</span></div>
+  <div class="card"><b>5,000+</b><span>verified healthcare professionals on Jobizo</span></div>
+  <div class="card"><b>2023</b><span>Start-up of the Year, ET Human Capital Awards</span></div>
 </section>
 <style>
 .cmp{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;margin-top:18px;margin-bottom:24px}
@@ -252,7 +268,11 @@ function update(){
   $('pitch').textContent=sv>0?'Switch to Jobizo and keep '+L(sv*12)+' a year in '+(hn||'your hospital'):'Jobizo costs more at these inputs — check the fee and leave figures';
   $('sM').textContent=L(sv);$('sY').textContent=L(sv*12);$('sP').textContent=(W?Math.round((W-J)/W*100):0)+'%';
 }
-$('pt').addEventListener('change',()=>{$('sal').value=$('pt').selectedOptions[0].dataset.sal;update()});
+// Industry-average monthly salaries (India), matched from what the user types
+const SAL=[[/icu|critical|ccu|nicu|picu/i,35000],[/rmo|medical officer|\bmo\b|doctor|mbbs|duty/i,75000],[/physio/i,25000],[/pharma/i,20000],[/tech|lab|ot\b|radiolog|x-?ray|dialysis/i,20000],[/front|admin|recept|billing|office/i,18000],[/gda|ward|attendant|aide|housekeep/i,14000],[/nurs|gnm|anm|b\.?sc/i,25000]];
+let salTouched=false;
+$('sal').addEventListener('input',()=>salTouched=true);
+$('pt').addEventListener('input',()=>{if(salTouched)return;const m=SAL.find(([r])=>r.test($('pt').value));if(m){$('sal').value=m[1];update()}});
 $('form').addEventListener('input',update);
 document.addEventListener('click',e=>{const b=e.target.closest('.info');document.querySelectorAll('.info.on').forEach(x=>{if(x!==b)x.classList.remove('on')});if(b){e.preventDefault();b.classList.toggle('on')}});
 update();
@@ -285,7 +305,7 @@ try{lead=JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){}
 function openCalc(){
   $('gate').hidden=true;$('calc').hidden=false;
   const h=$('hosp');
-  if(h&&!h.value){h.value=lead.hospital;h.dispatchEvent(new Event('input',{bubbles:true}))}
+  if(h){h.value=lead.hospital;h.dispatchEvent(new Event('input',{bubbles:true}))}
   $('whoName').textContent=lead.name+' · '+lead.hospital;
   scrollTo(0,0);
 }
@@ -330,18 +350,18 @@ $('gform').addEventListener('submit',async e=>{
   }catch(err){
     $('gmsg').textContent=err.message==='setup'?'The calculator is not connected to the Google Sheet yet (see README, step 2).':'Could not save your details. '+err.message;
     console.error('Jobizo save failed:',err);
-    $('gsub').disabled=false;$('gsub').textContent='Open the calculator →';lead=null;return;
+    $('gsub').disabled=false;$('gsub').textContent='Save details & open calculator →';lead=null;return;
   }
   try{localStorage.setItem(KEY,JSON.stringify(lead))}catch(e){}
   openCalc();
 });
 $('whoEdit').addEventListener('click',()=>{
   try{localStorage.removeItem(KEY)}catch(e){}
-  $('calc').hidden=true;$('gate').hidden=false;$('gsub').disabled=false;$('gsub').textContent='Open the calculator →';
+  $('calc').hidden=true;$('gate').hidden=false;$('gsub').disabled=false;$('gsub').textContent='Save details & open calculator →';
   if(lead){$('g_name').value=lead.name;$('g_hosp').value=lead.hospital;$('g_role').value=lead.designation||lead.position||'';$('g_pin').value=lead.pincode||'';$('g_city').value=lead.city||'';$('g_state').value=lead.state||'';$('g_phone').value=lead.phone.replace(/^\+91/,'');$('g_email').value=lead.email||''}
 });
 $('talk').addEventListener('click',()=>{
-  const role=$('pt')?.selectedOptions?.[0]?.textContent||'';
+  const role=($('pt')?.value||'').trim()||'staff';
   const v=i=>$(i)?.value??'',t=i=>$(i)?.textContent??'';
   const hosp=v('hosp')||lead?.hospital||'';
   const est={name:lead?.name||'',designation:lead?.designation||'',email:lead?.email||'',phone:lead?.phone||'',hospital:hosp,city:lead?.city||'',staff_type:role,
