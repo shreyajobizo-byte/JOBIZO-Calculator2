@@ -71,7 +71,9 @@ body:has(#gate:not([hidden])) #roles{display:none}
 .consent{font-size:13.5px;font-weight:600;color:var(--acc);margin:12px 0 0}.consent:empty{display:none}
 .safe{font-size:12.5px;color:var(--mut);margin:10px 0 0;text-align:center}
 .savebar{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin:0 0 16px}
-.savebar .talk{display:inline-flex;align-items:center;font:700 15px Inter,sans-serif;color:#fff;background:var(--deep);border-radius:10px;padding:12px 20px;min-height:46px;text-decoration:none}
+.savebar .talk{display:inline-flex;align-items:center;font:700 15px Inter,sans-serif;color:#fff;background:var(--deep);border:0;border-radius:10px;padding:12px 20px;min-height:46px;cursor:pointer}
+.savebar .talk:disabled{opacity:.6;cursor:wait}
+.savebar .done{color:#0a7a3e;font-weight:700;font-size:15px}
 .savebar .talk:hover{background:#033566}
 .savebar span a{color:var(--teal);font-weight:600}
 .savebar span{font-size:13.5px;color:var(--mut)}
@@ -222,7 +224,7 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;bac
   </div>
 </section>
 <section class="wrap">
-  <div class="savebar"><a class="talk" id="talk" href="mailto:jobizoindia@gmail.com">Talk to our executive</a><span>or email us at <a href="mailto:jobizoindia@gmail.com">jobizoindia@gmail.com</a></span></div>
+  <div class="savebar"><button type="button" class="talk" id="talk">Save my estimate &amp; request a call</button><span id="talkMsg" role="status">or email us at <a href="mailto:jobizoindia@gmail.com">jobizoindia@gmail.com</a></span></div>
   <p class="note">Assumptions: leave and absence days are covered by short-notice day locums at 1.5× daily salary (salary ÷ 26). Each exit costs a recruitment fee of 8.33% of annual CTC and leaves a one-month gap covered the same way. Salaries are industry averages for India and vary by city and hospital. With Jobizo, leaves, absences and replacements are covered within the monthly fee.</p>
 </section>
 
@@ -259,7 +261,7 @@ function update(){
   $('hfV').textContent='8.33% of CTC · '+L(c.hire);
   $('aL').innerHTML=row('Staff','',I(n))+items.map(x=>row(x[0],x[1],L(x[2]))).join('')+row('Cost per staff','',L(W));
   $('bL').innerHTML=row('Staff','',I(n))+row('Salary','Same as permanent staff',L(S))+row('Jobizo service fee',o.fee+'% of salary',L(fee))
-    +row('Benefits & overheads','Not your cost',z(items[1][2]+items[2][2]),1)+row('Leave & absence cover','Jobizo replaces the staff',z(items[3][2]),1)+row('Hiring & attrition','Jobizo handles it',z(items[4][2]+items[5][2]),1)+row('Cost per staff','',L(J));
+    +[['Not your cost'],['Not your cost'],['Jobizo replaces the staff'],['Jobizo handles hiring'],['Jobizo covers the gap']].map((x,i)=>row(items[i+1][0],x[0],z(items[i+1][2]),1)).join('')+row('Cost per staff','',L(J));
   $('aM').textContent=L(W*n);$('aY').textContent=L(W*n*12);
   $('bM').textContent=L(J*n);$('bY').textContent=L(J*n*12);
   const sv=(W-J)*n;
@@ -360,20 +362,22 @@ $('whoEdit').addEventListener('click',()=>{
   $('calc').hidden=true;$('gate').hidden=false;$('gsub').disabled=false;$('gsub').textContent='Save details & open calculator →';
   if(lead){$('g_name').value=lead.name;$('g_hosp').value=lead.hospital;$('g_role').value=lead.designation||lead.position||'';$('g_pin').value=lead.pincode||'';$('g_city').value=lead.city||'';$('g_state').value=lead.state||'';$('g_phone').value=lead.phone.replace(/^\+91/,'');$('g_email').value=lead.email||''}
 });
-$('talk').addEventListener('click',()=>{
+$('talk').addEventListener('click',async()=>{
   const role=($('pt')?.value||'').trim()||'staff';
   const v=i=>$(i)?.value??'',t=i=>$(i)?.textContent??'';
-  const hosp=v('hosp')||lead?.hospital||'';
-  const est={name:lead?.name||'',designation:lead?.designation||'',email:lead?.email||'',phone:lead?.phone||'',hospital:hosp,city:lead?.city||'',staff_type:role,
+  const est={name:lead?.name||'',designation:lead?.designation||'',email:lead?.email||'',phone:lead?.phone||'',hospital:v('hosp')||lead?.hospital||'',city:lead?.city||'',staff_type:role,
     staff:v('n'),salary:v('sal'),benefits_pct:v('ben'),overheads_pct:'10',leaves_per_month:v('lv'),avg_tenure_months:v('at'),hiring_cost:'8.33% of annual CTC',jobizo_fee_pct:v('fee'),
-    cost_without_month:t('aM'),cost_with_month:t('bM'),saving_month:t('sM'),saving_year:t('sY'),saving_pct:t('sP')};
-  send('estimate',est).catch(()=>{});
-  const body=['Hi Jobizo team,','',"I'd like to talk to an executive about Monthly Locum staffing.",'',
-    'Name: '+est.name,'Designation: '+est.designation,'Hospital: '+hosp,'City: '+est.city,'Mobile: '+est.phone,'',
-    'My estimate ('+est.staff+' × '+role+' at ₹'+est.salary+'/month):',
-    'Cost without Jobizo: '+est.cost_without_month+' a month','Cost with Jobizo: '+est.cost_with_month+' a month',
-    'Saving: '+est.saving_month+' a month ('+est.saving_year+' a year, '+est.saving_pct+')'].join('\n');
-  $('talk').href='mailto:jobizoindia@gmail.com?subject='+encodeURIComponent('Monthly Locum enquiry – '+(hosp||'savings estimate'))+'&body='+encodeURIComponent(body);
+    cost_without_month:t('aM'),cost_with_month:t('bM'),saving_month:t('sM'),saving_year:t('sY'),saving_pct:t('sP'),call_requested:'Yes'};
+  const btn=$('talk'),msg=$('talkMsg');
+  btn.disabled=true;btn.textContent='Saving…';
+  try{
+    await send('estimate',est);
+    btn.textContent='Estimate saved ✓';
+    msg.className='done';msg.textContent='Thank you! Our agent will connect with you shortly.';
+  }catch(err){
+    btn.disabled=false;btn.textContent='Save my estimate & request a call';
+    msg.className='';msg.textContent='Could not save. Please try again, or email jobizoindia@gmail.com.';
+  }
 });
 if(lead&&lead.phone)openCalc();
 }
