@@ -70,12 +70,16 @@ body:has(#gate:not([hidden])) #roles{display:none}
 .gf .f .lb{font-size:13px;font-weight:600;color:var(--mut);margin-bottom:6px}
 .gf .f .lb i{color:var(--acc);font-style:normal}
 .gf .err{color:var(--acc);font-size:12.5px;min-height:18px;margin-top:3px}
+.gf .err.ok{color:var(--mut)}
+.box input::placeholder{color:#9aa3ad;font-weight:500}
 .gbtn{width:100%;font:700 16px Inter,sans-serif;color:#fff;background:var(--acc);border:0;border-radius:10px;padding:14px 22px;min-height:50px;cursor:pointer;margin-top:4px;box-shadow:0 8px 20px rgb(240 72 55/.3)}
 .gbtn:disabled{opacity:.6;cursor:wait}
 .consent{font-size:13.5px;font-weight:600;color:var(--acc);margin:12px 0 0}.consent:empty{display:none}
 .safe{font-size:12.5px;color:var(--mut);margin:10px 0 0;text-align:center}
 .savebar{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin:0 0 16px}
-.savebar button{font:700 15px Inter,sans-serif;color:#fff;background:var(--deep);border:0;border-radius:10px;padding:12px 18px;min-height:46px;cursor:pointer}
+.savebar .talk{display:inline-flex;align-items:center;font:700 15px Inter,sans-serif;color:#fff;background:var(--deep);border-radius:10px;padding:12px 20px;min-height:46px;text-decoration:none}
+.savebar .talk:hover{background:#033566}
+.savebar span a{color:var(--teal);font-weight:600}
 .savebar span{font-size:13.5px;color:var(--mut)}
 .who{font-size:13px;color:#d3e0ef;margin:0 0 10px}
 .who button{font:600 13px Inter,sans-serif;color:#fff;background:none;border:0;text-decoration:underline;cursor:pointer;padding:4px}
@@ -95,12 +99,14 @@ body:has(#gate:not([hidden])) #roles{display:none}
     <h2>Get your savings estimate</h2>
     <p class="sub">Fill in your details to open the calculator.</p>
     <div class="gf">
-      <div class="f wide"><div class="lb"><label for="g_name">Your name <i>*</i></label></div><div class="box"><input id="g_name" type="text" autocomplete="name" required></div><div class="err" id="e_name"></div></div>
-      <div class="f wide"><div class="lb"><label for="g_hosp">Hospital name <i>*</i></label></div><div class="box"><input id="g_hosp" type="text" autocomplete="organization" required></div><div class="err" id="e_hosp"></div></div>
-      <div class="f"><div class="lb"><label for="g_role">Position <i>*</i></label></div><div class="box"><input id="g_role" type="text" autocomplete="organization-title" placeholder="e.g. HR Head" required></div><div class="err" id="e_role"></div></div>
-      <div class="f"><div class="lb"><label for="g_phone">Phone number <i>*</i></label></div><div class="box"><span>+91</span><input id="g_phone" type="tel" inputmode="numeric" autocomplete="tel-national" maxlength="10" required></div><div class="err" id="e_phone"></div></div>
-      <div class="f"><div class="lb"><label for="g_email">Email</label></div><div class="box"><input id="g_email" type="email" autocomplete="email"></div><div class="err" id="e_email"></div></div>
-      <div class="f"><div class="lb"><label for="g_city">City</label></div><div class="box"><input id="g_city" type="text" autocomplete="address-level2"></div><div class="err"></div></div>
+      <div class="f wide"><div class="lb"><label for="g_name">Your name <i>*</i></label></div><div class="box"><input id="g_name" type="text" autocomplete="name" placeholder="e.g. Ravi Kumar" required></div><div class="err" id="e_name"></div></div>
+      <div class="f wide"><div class="lb"><label for="g_hosp">Hospital name <i>*</i></label></div><div class="box"><input id="g_hosp" type="text" autocomplete="organization" placeholder="e.g. City Care Multispeciality Hospital" required></div><div class="err" id="e_hosp"></div></div>
+      <div class="f"><div class="lb"><label for="g_role">Designation <i>*</i></label></div><div class="box"><input id="g_role" type="text" autocomplete="organization-title" placeholder="e.g. HR Head, Nursing Superintendent, CEO" required></div><div class="err" id="e_role"></div></div>
+      <div class="f"><div class="lb"><label for="g_phone">Mobile number <i>*</i></label></div><div class="box"><span>+91</span><input id="g_phone" type="tel" inputmode="numeric" autocomplete="tel-national" maxlength="10" placeholder="98765 43210" required></div><div class="err" id="e_phone"></div></div>
+      <div class="f"><div class="lb"><label for="g_pin">Pincode <i>*</i></label></div><div class="box"><input id="g_pin" type="text" inputmode="numeric" autocomplete="postal-code" maxlength="6" placeholder="e.g. 411001" required></div><div class="err" id="e_pin"></div></div>
+      <div class="f"><div class="lb"><label for="g_city">City <i>*</i></label></div><div class="box"><input id="g_city" type="text" autocomplete="address-level2" placeholder="Fills from pincode" required></div><div class="err" id="e_city"></div></div>
+      <div class="f"><div class="lb"><label for="g_state">State <i>*</i></label></div><div class="box"><input id="g_state" type="text" autocomplete="address-level1" placeholder="Fills from pincode" required></div><div class="err" id="e_state"></div></div>
+      <div class="f"><div class="lb"><label for="g_email">Work email <i>*</i></label></div><div class="box"><input id="g_email" type="email" autocomplete="email" placeholder="e.g. ravi@cityhospital.in" required></div><div class="err" id="e_email"></div></div>
     </div>
     <button class="gbtn" type="submit" id="gsub">Open the calculator →</button>
     <p class="consent" id="gmsg" role="alert"></p>
@@ -129,18 +135,23 @@ body:has(#gate:not([hidden])) #roles{display:none}
 input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:6px;border-radius:9px;margin:19px 0;background:linear-gradient(var(--teal),var(--teal)) 0/var(--p,50%) 100% no-repeat,var(--rule)}
 input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;border-radius:50%;background:#fff;border:3px solid var(--teal);box-shadow:0 1px 4px rgb(0 0 0/.2);cursor:pointer}
 input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;background:#fff;border:3px solid var(--teal);cursor:pointer}
+.lw{display:inline-flex;align-items:center;gap:6px}
+.info{flex:none;width:18px;height:18px;padding:0;border-radius:50%;border:0;background:var(--soft);color:var(--teal);font:700 11px/18px Inter,sans-serif;cursor:pointer;position:relative}
+.info:hover,.info.on{background:var(--teal);color:#fff}
+.info:hover::after,.info.on::after{content:attr(data-tip);position:absolute;left:-8px;top:calc(100% + 8px);width:min(240px,72vw);background:#14161a;color:#fff;font:500 12.5px/1.45 Inter,sans-serif;padding:9px 11px;border-radius:8px;z-index:20;text-align:left;box-shadow:0 6px 18px rgb(0 0 0/.25)}
+.ln.z s{color:var(--mut);font-weight:500;margin-right:6px}
 </style>
 <form class="wrap" onsubmit="return false" id="form">
 <div class="card inputs">
-  <div class="f" style="grid-column:1/-1"><div class="lb"><label for="hosp">Hospital name</label></div><div class="box"><input type="text" id="hosp" placeholder="Enter hospital name" autocomplete="organization"></div></div>
-  <div class="f"><div class="lb"><label for="n">Number of staff</label></div><div class="box"><input type="number" id="n" value="60" min="1" step="1"></div></div>
-  <div class="f"><div class="lb"><label for="sal">Salary / month</label></div><div class="box"><span>₹</span><input type="number" id="sal" value="35000" min="0" step="1000"></div></div>
-  <div class="f"><div class="lb"><label for="ben">Benefits (PF, gratuity, insurance)</label></div><div class="box"><input type="number" id="ben" value="17" min="0" step="0.5"><span class="r">%</span></div></div>
-  <div class="f"><div class="lb"><span>Overheads (HR, payroll, admin)</span><b>Fixed</b></div><div class="box" style="background:var(--soft);border-color:transparent"><span style="padding:0 12px;min-height:44px;display:flex;align-items:center;color:var(--teal);font-weight:700">10% · industry average</span></div></div>
-  <div class="f"><div class="lb"><label for="lv">Leaves + absences / month</label><b id="lvV">4</b></div><input type="range" id="lv" min="0" max="8" step="0.5" value="4"></div>
-  <div class="f"><div class="lb"><label for="at">Average tenure of staff</label><b id="atV">3 years</b></div><input type="range" id="at" min="0.5" max="6" step="0.5" value="3"></div>
-  <div class="f"><div class="lb"><label for="hf">Hiring cost per replacement</label></div><div class="box"><span>₹</span><input type="number" id="hf" value="35000" min="0" step="1000"></div></div>
-  <div class="f"><div class="lb"><label for="fee">Jobizo service fee</label><b id="feeV">15%</b></div><input type="range" id="fee" min="5" max="25" step="1" value="15"></div>
+  <div class="f" style="grid-column:1/-1"><div class="lb"><span class="lw"><label for="hosp">Hospital name</label><button type="button" class="info" aria-label="About Hospital name" data-tip="Shown on your savings estimate.">i</button></span></div><div class="box"><input type="text" id="hosp" placeholder="Enter hospital name" autocomplete="organization"></div></div>
+  <div class="f"><div class="lb"><span class="lw"><label for="n">Number of staff</label><button type="button" class="info" aria-label="About Number of staff" data-tip="How many staff of this type you need on your roster.">i</button></span></div><div class="box"><input type="number" id="n" value="60" min="1" step="1"></div></div>
+  <div class="f"><div class="lb"><span class="lw"><label for="sal">Salary / month</label><button type="button" class="info" aria-label="About Salary / month" data-tip="Monthly gross salary per staff member. A Jobizo Monthly Locum gets the same salary.">i</button></span></div><div class="box"><span>₹</span><input type="number" id="sal" value="35000" min="0" step="1000"></div></div>
+  <div class="f"><div class="lb"><span class="lw"><label for="ben">Benefits (PF, gratuity, insurance)</label><button type="button" class="info" aria-label="About Benefits (PF, gratuity, insurance)" data-tip="Employer PF, gratuity, bonus, ESI and health insurance as a % of salary. 15–20% is typical.">i</button></span></div><div class="box"><input type="number" id="ben" value="17" min="0" step="0.5"><span class="r">%</span></div></div>
+  <div class="f"><div class="lb"><span class="lw"><span>Overheads</span><button type="button" class="info" aria-label="About Overheads" data-tip="HR, payroll, admin, uniforms and training. Fixed at 10%, the industry average.">i</button></span><b>Fixed</b></div><div class="box" style="background:var(--soft);border-color:transparent"><span style="padding:0 12px;min-height:44px;display:flex;align-items:center;color:var(--teal);font-weight:700">10% · industry average</span></div></div>
+  <div class="f"><div class="lb"><span class="lw"><label for="lv">Leaves + absences / month</label><button type="button" class="info" aria-label="About Leaves + absences / month" data-tip="Paid leaves plus unplanned absences per staff member each month. Minimum 3.">i</button></span><b id="lvV">4</b></div><input type="range" id="lv" min="3" max="8" step="0.5" value="4"></div>
+  <div class="f"><div class="lb"><span class="lw"><label for="at">Average tenure of staff</label><button type="button" class="info" aria-label="About Average tenure of staff" data-tip="How long a staff member stays on average. Shorter tenure means more replacements.">i</button></span><b id="atV">3 years</b></div><input type="range" id="at" min="0.5" max="6" step="0.5" value="3"></div>
+  <div class="f"><div class="lb"><span class="lw"><label for="hf">Hiring cost per replacement</label><button type="button" class="info" aria-label="About Hiring cost per replacement" data-tip="Agency fee, or your TA team and job-portal costs, for each person you replace.">i</button></span></div><div class="box"><span>₹</span><input type="number" id="hf" value="35000" min="0" step="1000"></div></div>
+  <div class="f"><div class="lb"><span class="lw"><label for="fee">Jobizo service fee</label><button type="button" class="info" aria-label="About Jobizo service fee" data-tip="Jobizo’s fee as a % of the locum’s salary.">i</button></span><b id="feeV">15%</b></div><input type="range" id="fee" min="5" max="25" step="1" value="15"></div>
 </div>
 </form>
 
@@ -197,7 +208,7 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;bac
   </div>
 </section>
 <section class="wrap">
-  <div class="savebar"><button type="button" id="saveEst">Save this estimate</button><span id="saveMsg" role="status"></span></div>
+  <div class="savebar"><a class="talk" id="talk" href="mailto:jobizoindia@gmail.com">Talk to our executive</a><span>or email us at <a href="mailto:jobizoindia@gmail.com">jobizoindia@gmail.com</a></span></div>
   <p class="note">Leave and absence days are covered by short-notice day locums at 1.5× daily salary (salary ÷ 26). Each exit leaves a one-month gap covered the same way. With Jobizo, leaves, absences and replacements are covered within the monthly fee.</p>
 </section>
 
@@ -224,6 +235,7 @@ function calc(S,o){
   ];
   return {items,W:items.reduce((a,x)=>a+x[2],0),fee:S*o.fee/100,J:S*(1+o.fee/100)};
 }
+const z=v=>`<s>${L(v)}</s>₹0`;
 const row=(k,sub,v,z)=>`<div class="ln${z?' z':''}"><span>${k}${sub?`<small>${sub}</small>`:''}</span><span>${v}</span></div>`;
 
 function update(){
@@ -244,7 +256,7 @@ function update(){
   const pre=one?'':'avg ';
   $('aL').innerHTML=row('Staff','',I(n))+items.map(x=>row(x[0],x[1],pre+L(x[2]))).join('')+row('Cost per staff','',pre+L(W));
   $('bL').innerHTML=row('Staff','',I(n))+row('Salary','Same as permanent staff',pre+L(S))+row('Jobizo service fee',o.fee+'% of salary',pre+L(fee))
-    +row('Benefits & overheads','Not your cost','₹0',1)+row('Leave & absence cover','Jobizo replaces the staff','₹0',1)+row('Hiring & attrition','Jobizo handles it','₹0',1)+row('Cost per staff','',pre+L(J));
+    +row('Benefits & overheads','Not your cost',z(items[1][2]+items[2][2]),1)+row('Leave & absence cover','Jobizo replaces the staff',z(items[3][2]),1)+row('Hiring & attrition','Jobizo handles it',z(items[4][2]+items[5][2]),1)+row('Cost per staff','',pre+L(J));
   $('aM').textContent=L(W*n);$('aY').textContent=L(W*n*12);
   $('bM').textContent=L(J*n);$('bY').textContent=L(J*n*12);
   const sv=(W-J)*n;
@@ -260,6 +272,7 @@ $('roles').addEventListener('click',e=>{const b=e.target.closest('button');if(!b
   if(!all){$('n').value=R[role].n;$('sal').value=R[role].sal}
   update()});
 $('form').addEventListener('input',update);
+document.addEventListener('click',e=>{const b=e.target.closest('.info');document.querySelectorAll('.info.on').forEach(x=>{if(x!==b)x.classList.remove('on')});if(b){e.preventDefault();b.classList.toggle('on')}});
 update();
 }
 </script>
@@ -274,9 +287,14 @@ const $=i=>document.getElementById(i);
 // Sends to the Google Sheet and waits for the sheet to confirm. Resolves true only when the row is saved.
 const send=async(type,data)=>{
   if(!/^https:\/\/script\.google\.com\//.test(SHEET_URL))throw new Error('setup');
-  const r=await fetch(SHEET_URL,{method:'POST',body:JSON.stringify({type,data})});
-  const j=await r.json();
-  if(!j||!j.ok)throw new Error('save');
+  if(!/\/exec\/?$/.test(SHEET_URL))throw new Error('Wrong link: the Google link must end in /exec (use the Web app URL from Deploy, not the editor link).');
+  let r;
+  try{r=await fetch(SHEET_URL,{method:'POST',body:JSON.stringify({type,data})})}
+  catch(e){throw new Error('Google blocked the request. In Apps Script, check Deploy → Manage deployments: "Who has access" must be "Anyone".')}
+  let j;
+  try{j=await r.json()}
+  catch(e){throw new Error('Google did not answer from the script. Make sure you deployed it as a Web app with access for "Anyone", and that you are using the newest /exec link.')}
+  if(!j||!j.ok)throw new Error('Google Sheet error: '+((j&&j.error)||'unknown'));
   return true;
 };
 let lead=null;
@@ -292,22 +310,44 @@ function openCalc(){
 const rules={
   name:v=>v.length>=2||'Please enter your name',
   hosp:v=>v.length>=2||'Please enter the hospital name',
-  role:v=>v.length>=2||'Please enter your position',
+  role:v=>v.length>=2||'Please enter your designation',
   phone:v=>/^[6-9]\d{9}$/.test(v)||'Enter a valid 10-digit mobile number',
-  email:v=>v===''||/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)||'Enter a valid email'
+  pin:v=>/^[1-9]\d{5}$/.test(v)||'Enter a valid 6-digit pincode',
+  city:v=>v.length>=2||'Please enter your city',
+  state:v=>v.length>=2||'Please enter your state',
+  email:v=>/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)||'Enter a valid email'
 };
 $('g_phone').addEventListener('input',e=>e.target.value=e.target.value.replace(/\D/g,'').slice(0,10));
+$('gform').addEventListener('input',e=>{const k=e.target.id.replace('g_','');if(k!=='pin'&&$('e_'+k))$('e_'+k).textContent=''});
+// Pincode → city & state (India Post data via api.postalpincode.in). If the lookup fails, the client types them in.
+let pinReq=0;
+$('g_pin').addEventListener('input',async e=>{
+  const v=e.target.value=e.target.value.replace(/\D/g,'').slice(0,6),me=++pinReq,er=$('e_pin');
+  er.className='err';er.textContent='';
+  if(v.length!==6)return;
+  er.className='err ok';er.textContent='Finding your city…';
+  try{
+    const r=await fetch('https://api.postalpincode.in/pincode/'+v),j=await r.json();
+    if(me!==pinReq)return;
+    const po=j&&j[0]&&j[0].Status==='Success'&&j[0].PostOffice&&j[0].PostOffice[0];
+    if(!po){er.className='err';er.textContent='Pincode not found. Please type your city and state.';return}
+    $('g_city').value=po.District||po.Block||'';$('g_state').value=po.State||'';
+    $('e_city').textContent='';$('e_state').textContent='';
+    er.className='err ok';er.textContent=(po.District||'')+', '+(po.State||'');
+  }catch(err){if(me===pinReq){er.className='err ok';er.textContent='Please type your city and state.'}}
+});
 $('gform').addEventListener('submit',async e=>{
   e.preventDefault();
   let ok=true;
   for(const k in rules){const v=$('g_'+k).value.trim(),r=rules[k](v);$('e_'+k).textContent=r===true?'':r;if(r!==true){if(ok)$('g_'+k).focus();ok=false}}
   if(!ok)return;
-  lead={name:$('g_name').value.trim(),hospital:$('g_hosp').value.trim(),position:$('g_role').value.trim(),city:$('g_city').value.trim(),phone:'+91'+$('g_phone').value.trim(),email:$('g_email').value.trim()};
+  lead={name:$('g_name').value.trim(),hospital:$('g_hosp').value.trim(),designation:$('g_role').value.trim(),phone:'+91'+$('g_phone').value.trim(),pincode:$('g_pin').value.trim(),city:$('g_city').value.trim(),state:$('g_state').value.trim(),email:$('g_email').value.trim()};
   $('gsub').disabled=true;$('gsub').textContent='Saving your details…';$('gmsg').textContent='';
   try{
     await send('lead',Object.assign({},lead,{page:location.href}));
   }catch(err){
-    $('gmsg').textContent=err.message==='setup'?'The calculator is not connected to the Google Sheet yet (see README, step 2).':'Could not save your details. Please check your internet connection and try again.';
+    $('gmsg').textContent=err.message==='setup'?'The calculator is not connected to the Google Sheet yet (see README, step 2).':'Could not save your details. '+err.message;
+    console.error('Jobizo save failed:',err);
     $('gsub').disabled=false;$('gsub').textContent='Open the calculator →';lead=null;return;
   }
   try{localStorage.setItem(KEY,JSON.stringify(lead))}catch(e){}
@@ -316,17 +356,22 @@ $('gform').addEventListener('submit',async e=>{
 $('whoEdit').addEventListener('click',()=>{
   try{localStorage.removeItem(KEY)}catch(e){}
   $('calc').hidden=true;$('gate').hidden=false;$('gsub').disabled=false;$('gsub').textContent='Open the calculator →';
-  if(lead){$('g_name').value=lead.name;$('g_hosp').value=lead.hospital;$('g_role').value=lead.position||'';$('g_city').value=lead.city||'';$('g_phone').value=lead.phone.replace(/^\+91/,'');$('g_email').value=lead.email||''}
+  if(lead){$('g_name').value=lead.name;$('g_hosp').value=lead.hospital;$('g_role').value=lead.designation||lead.position||'';$('g_pin').value=lead.pincode||'';$('g_city').value=lead.city||'';$('g_state').value=lead.state||'';$('g_phone').value=lead.phone.replace(/^\+91/,'');$('g_email').value=lead.email||''}
 });
-$('saveEst').addEventListener('click',async()=>{
+$('talk').addEventListener('click',()=>{
   const role=document.querySelector('#roles button[aria-pressed=true]')?.textContent||'';
   const v=i=>$(i)?.value??'',t=i=>$(i)?.textContent??'';
-  $('saveEst').disabled=true;$('saveMsg').textContent='Saving…';
-  let ok=true;
-  try{await send('estimate',{name:lead?.name||'',position:lead?.position||'',email:lead?.email||'',phone:lead?.phone||'',hospital:v('hosp')||lead?.hospital||'',staff_type:role,
+  const hosp=v('hosp')||lead?.hospital||'';
+  const est={name:lead?.name||'',designation:lead?.designation||'',email:lead?.email||'',phone:lead?.phone||'',hospital:hosp,city:lead?.city||'',staff_type:role,
     staff:v('n'),salary:v('sal'),benefits_pct:v('ben'),overheads_pct:'10',leaves_per_month:v('lv'),avg_tenure_years:v('at'),hiring_cost:v('hf'),jobizo_fee_pct:v('fee'),
-    cost_without_month:t('aM'),cost_with_month:t('bM'),saving_month:t('sM'),saving_year:t('sY'),saving_pct:t('sP')})}catch(e){ok=false}
-  $('saveEst').disabled=false;$('saveMsg').textContent=ok?'Estimate saved.':'Could not save. Please try again.';
+    cost_without_month:t('aM'),cost_with_month:t('bM'),saving_month:t('sM'),saving_year:t('sY'),saving_pct:t('sP')};
+  send('estimate',est).catch(()=>{});
+  const body=['Hi Jobizo team,','',"I'd like to talk to an executive about Monthly Locum staffing.",'',
+    'Name: '+est.name,'Designation: '+est.designation,'Hospital: '+hosp,'City: '+est.city,'Mobile: '+est.phone,'',
+    'My estimate ('+role+', '+est.staff+' staff at ₹'+est.salary+'/month):',
+    'Cost without Jobizo: '+est.cost_without_month+' a month','Cost with Jobizo: '+est.cost_with_month+' a month',
+    'Saving: '+est.saving_month+' a month ('+est.saving_year+' a year, '+est.saving_pct+')'].join('\n');
+  $('talk').href='mailto:jobizoindia@gmail.com?subject='+encodeURIComponent('Monthly Locum enquiry – '+(hosp||'savings estimate'))+'&body='+encodeURIComponent(body);
 });
 if(lead&&lead.phone)openCalc();
 }
