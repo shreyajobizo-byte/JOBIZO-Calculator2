@@ -224,7 +224,7 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;bac
   </div>
 </section>
 <section class="wrap">
-  <div class="savebar"><button type="button" class="talk" id="talk">Save my estimate &amp; request a call</button><span id="talkMsg" role="status">or email us at <a href="mailto:jobizoindia@gmail.com">jobizoindia@gmail.com</a></span></div>
+  <div class="savebar"><button type="button" class="talk" id="talk">Save my estimate &amp; request a call</button><span id="talkMsg" role="status"></span></div>
   <p class="note">Assumptions: leave and absence days are covered by short-notice day locums at 1.5× daily salary (salary ÷ 26). Each exit costs a recruitment fee of 8.33% of annual CTC and leaves a one-month gap covered the same way. Salaries are industry averages for India and vary by city and hospital. With Jobizo, leaves, absences and replacements are covered within the monthly fee.</p>
 </section>
 
@@ -376,7 +376,7 @@ $('talk').addEventListener('click',async()=>{
     msg.className='done';msg.textContent='Thank you! Our agent will connect with you shortly.';
   }catch(err){
     btn.disabled=false;btn.textContent='Save my estimate & request a call';
-    msg.className='';msg.textContent='Could not save. Please try again, or email jobizoindia@gmail.com.';
+    msg.className='';msg.textContent='Could not save. Please try again.';
   }
 });
 if(lead&&lead.phone)openCalc();
