@@ -143,6 +143,8 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;bac
 .info:hover,.info.on{background:var(--teal);color:#fff}
 #tip{position:fixed;z-index:50;max-width:min(280px,calc(100vw - 24px));background:#14161a;color:#fff;font:500 13px/1.5 Inter,sans-serif;padding:10px 12px;border-radius:9px;box-shadow:0 8px 24px rgb(0 0 0/.25);white-space:normal;pointer-events:none}
 #tip[hidden]{display:none}
+.hint{font-size:12.5px;color:var(--mut);margin-top:6px}
+.hint b{color:var(--teal)}
 .ptrow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
 .ptrow:has(#ptOtherBox[hidden]){grid-template-columns:minmax(0,1fr)}
 .ptrow .box[hidden]{display:none}
@@ -154,12 +156,12 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;bac
   <input type="hidden" id="hosp" readonly tabindex="-1">
   <div class="f" style="grid-column:span 2"><div class="lb"><span class="lw"><label for="pt">Professional type</label><button type="button" class="info" aria-label="About Professional type" data-tip="Choose the role you want to staff. The salary fills in with the industry average for that role, and you can change it. Pick Other to type a different role.">i</button></span></div><div class="ptrow"><div class="box"><select id="pt"><option value="doctor" data-sal="75000" selected>Doctor</option><option value="nurse" data-sal="25000">Nurse</option><option value="technician" data-sal="20000">Technician</option><option value="dentist" data-sal="40000">Dentist</option><option value="other" data-sal="">Other</option></select></div><div class="box" id="ptOtherBox" hidden><input type="text" id="ptOther" placeholder="Type the role, e.g. Pharmacist" autocomplete="off" aria-label="Other professional type"></div></div></div>
   <div class="f"><div class="lb"><span class="lw"><label for="n">Number of staff</label><button type="button" class="info" aria-label="About Number of staff" data-tip="How many staff of this type you need on your roster.">i</button></span></div><div class="box"><input type="number" id="n" value="60" min="1" step="1"></div></div>
-  <div class="f"><div class="lb"><span class="lw"><label for="sal">Salary / month</label><button type="button" class="info" aria-label="About Salary / month" data-tip="Industry-average monthly salary for the selected role, filled in automatically. Change it to what you pay. A Jobizo Monthly Locum gets the same salary.">i</button></span></div><div class="box"><span>₹</span><input type="number" id="sal" value="75000" min="0" step="1000"></div></div>
+  <div class="f"><div class="lb"><span class="lw"><label for="sal">Avg salary / month</label><button type="button" class="info" aria-label="About Avg salary / month" data-tip="Filled in with the industry average for the role you picked: Doctor ₹75,000, Nurse ₹25,000, Technician ₹20,000, Dentist ₹40,000 a month. Change it to what you actually pay. A Jobizo Monthly Locum gets the same salary.">i</button></span></div><div class="box"><span>₹</span><input type="number" id="sal" value="75000" min="0" step="1000"></div><div class="hint" id="salHint"></div></div>
   <div class="f"><div class="lb"><span class="lw"><label for="ben">Benefits (% of salary)</label><button type="button" class="info" aria-label="About Benefits (PF, gratuity, insurance)" data-tip="Employer PF, gratuity, bonus, ESI and health insurance as a % of salary. 15–20% is typical.">i</button></span></div><div class="box"><input type="number" id="ben" value="17" min="0" step="0.5"><span class="r">%</span></div></div>
   <div class="f"><div class="lb"><span class="lw"><span>Overheads</span><button type="button" class="info" aria-label="About Overheads" data-tip="HR, payroll, admin, uniforms and training. Fixed at 10%, the industry average.">i</button></span><b>Fixed</b></div><div class="box fixed"><span>10% · industry average</span></div></div>
   <div class="f"><div class="lb"><span class="lw"><label for="lv">Leaves / month</label><button type="button" class="info" aria-label="About Leaves and absences" data-tip="Average days each staff member is away in a month: casual, sick and earned leave plus unplanned absences. Every one of these days has to be covered by someone else. Minimum 3 days.">i</button></span><b id="lvV">4 days</b></div><input type="range" id="lv" min="3" max="8" step="0.5" value="4"></div>
   <div class="f"><div class="lb"><span class="lw"><label for="at">Average tenure of staff</label><button type="button" class="info" aria-label="About Average tenure of staff" data-tip="How long a staff member stays with you before leaving, on average. Default is 5 months; change it to your hospital\'s own figure. Shorter tenure means more replacements.">i</button></span><b id="atV">5 months</b></div><input type="range" id="at" min="1" max="36" step="1" value="5"></div>
-  <div class="f" style="grid-column:span 2"><div class="lb"><span class="lw"><span>Hiring cost</span><button type="button" class="info" aria-label="About Hiring cost" data-tip="Standard recruitment agency fee: 8.33% of annual CTC (one month's salary) for every person you replace.">i</button></span><b>Fixed</b></div><div class="box fixed"><span id="hfV">8.33% of annual CTC</span></div></div>
+  <div class="f" style="grid-column:span 2"><div class="lb"><span class="lw"><span>Hiring cost per replacement</span><button type="button" class="info" aria-label="About Hiring cost" data-tip="What you pay to replace each person who leaves. Based on the standard recruitment agency fee of 8.33% of annual CTC, which equals one month of the salary above. It updates when you change the salary.">i</button></span><b>Auto</b></div><div class="box fixed"><span id="hfV">₹75,000</span></div></div>
   <div class="f" style="grid-column:span 2"><div class="lb"><span class="lw"><label for="fee">Jobizo service fee</label><button type="button" class="info" aria-label="About Jobizo service fee" data-tip="Jobizo’s service fee as a % of the locum’s salary: between 12% and 15%.">i</button></span><b id="feeV">15%</b></div><input type="range" id="fee" min="12" max="15" step="1" value="15"></div>
 </div>
 </form>
@@ -253,7 +255,7 @@ function calc(S,o){
     ['Benefits','PF, gratuity, insurance · '+o.ben+'%',S*o.ben/100],
     ['Overheads','HR, payroll, admin · '+o.ovh+'%',S*o.ovh/100],
     ['Leave & absence cover',o.lv+' days a month covered by short-notice locums at ₹'+I(cover)+'/day',o.lv*cover],
-    ['Hiring cost','8.33% of annual CTC ('+L(hire)+') per replacement, 1 every '+o.t+(o.t==1?' month':' months'),hire/o.t],
+    ['Hiring cost',L(hire)+' per replacement, 1 every '+o.t+(o.t==1?' month':' months'),hire/o.t],
     ['Replacement gap cover','1-month vacancy covered by locums, 1 every '+o.t+(o.t==1?' month':' months'),26*(cover-day)/o.t]
   ];
   return {items,hire,W:items.reduce((a,x)=>a+x[2],0),J:S*(1+o.fee/100)};
@@ -266,7 +268,8 @@ function update(){
   const n=Math.max(1,Math.round(num('n'))),S=num('sal'),c=calc(S,o),items=c.items,W=c.W,J=c.J,fee=J-S;
   document.querySelectorAll('input[type=range]').forEach(e=>e.style.setProperty('--p',(e.value-e.min)/(e.max-e.min)*100+'%'));
   $('lvV').textContent=o.lv+(o.lv==1?' day':' days');$('atV').textContent=o.t+(o.t==1?' month':' months');$('feeV').textContent=o.fee+'%';
-  $('hfV').textContent='8.33% of CTC · '+L(c.hire);
+  $('hfV').textContent=L(c.hire);
+  {const o=$('pt').selectedOptions[0];$('salHint').innerHTML=o.dataset.sal?'Industry average for '+o.textContent+': <b>'+L(+o.dataset.sal)+'</b>':'Enter the average salary for this role';}
   $('aL').innerHTML=row('Staff','',I(n))+items.map(x=>row(x[0],x[1],L(x[2]))).join('')+row('Cost per staff','',L(W));
   $('bL').innerHTML=row('Staff','',I(n))+row('Salary','Same as permanent staff',L(S))+row('Jobizo service fee',o.fee+'% of salary',L(fee))
     +[['Not your cost'],['Not your cost'],['Jobizo replaces the staff'],['Jobizo handles hiring'],['Jobizo covers the gap']].map((x,i)=>row(items[i+1][0],x[0],z(items[i+1][2]),1)).join('')+row('Cost per staff','',L(J));
