@@ -161,7 +161,7 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;bac
   <div class="f"><div class="lb"><span class="lw"><span>Overheads</span><button type="button" class="info" aria-label="About Overheads" data-tip="HR, payroll, admin, uniforms and training for each permanent staff member. Fixed at ₹5,000 per staff a month.">i</button></span><b>Fixed</b></div><div class="box fixed"><span>₹5,000 per staff / month</span></div></div>
   <div class="f"><div class="lb"><span class="lw"><label for="lv">Leaves / month</label><button type="button" class="info" aria-label="About Leaves and absences" data-tip="Minimum 3 days. Indian labour laws (state Shops and Establishments Acts) give staff roughly 30–36 days of paid leave a year (earned, casual and sick leave), which is about 3 days a month. Add unplanned absences on top. Every one of these days has to be covered by someone else.">i</button></span><b id="lvV">4 days</b></div><input type="range" id="lv" min="3" max="8" step="0.5" value="4"></div>
   <div class="f"><div class="lb"><span class="lw"><label for="at">Average tenure of staff</label><button type="button" class="info" aria-label="About Average tenure of staff" data-tip="How long a staff member stays with you before leaving, on average. Default is 5 months; change it to your hospital\'s own figure. Shorter tenure means more replacements.">i</button></span><b id="atV">5 months</b></div><input type="range" id="at" min="1" max="36" step="1" value="5"></div>
-  <div class="f" style="grid-column:span 2"><div class="lb"><span class="lw"><span>Hiring cost (8.33% of annual CTC)</span><button type="button" class="info" aria-label="About Hiring cost" data-tip="Standard recruitment agency fee for each person you replace: 8.33% of annual CTC, which equals one month of the salary above. Updates when you change the salary.">i</button></span><b>Auto</b></div><div class="box fixed"><span id="hfV">₹75,000</span></div></div>
+  <div class="f" style="grid-column:span 2"><div class="lb"><span class="lw"><span>Hiring cost per replacement</span><button type="button" class="info" aria-label="About Hiring cost" data-tip="Standard recruitment agency fee for each person you replace: 8.33% of annual CTC, which equals one month of the salary above. The amount is shown in the Without Jobizo breakdown.">i</button></span><b>Fixed</b></div><div class="box fixed"><span id="hfV">8.33% of annual CTC</span></div></div>
   <div class="f" style="grid-column:span 2"><div class="lb"><span class="lw"><label for="fee">Jobizo service fee</label><button type="button" class="info" aria-label="About Jobizo service fee" data-tip="Jobizo’s service fee as a % of the locum’s salary: between 12% and 15%.">i</button></span><b id="feeV">15%</b></div><input type="range" id="fee" min="12" max="15" step="1" value="15"></div>
 </div>
 </form>
@@ -256,7 +256,7 @@ function calc(S,o){
     ['Benefits','PF, gratuity, insurance · '+o.ben+'%',S*o.ben/100],
     ['Overheads','HR, payroll, admin · ₹5,000 per staff',o.ovh],
     ['Leave & absence cover',o.lv+' days a month covered by short-notice locums at ₹'+I(cover)+'/day',o.lv*cover],
-    ['Hiring cost',L(hire)+' per replacement, 1 every '+o.t+(o.t==1?' month':' months'),hire/o.t],
+    ['Hiring cost','8.33% of annual CTC = ₹'+I(hire)+' per replacement, 1 every '+o.t+(o.t==1?' month':' months'),hire/o.t],
     ['Replacement gap cover','1-month vacancy covered by locums, 1 every '+o.t+(o.t==1?' month':' months'),26*(cover-day)/o.t]
   ];
   return {items,hire,W:items.reduce((a,x)=>a+x[2],0),J:S*(1+o.fee/100)};
@@ -269,8 +269,7 @@ function update(){
   const n=Math.max(1,Math.round(num('n'))),S=num('sal'),c=calc(S,o),items=c.items,W=c.W,J=c.J,fee=J-S;
   document.querySelectorAll('input[type=range]').forEach(e=>e.style.setProperty('--p',(e.value-e.min)/(e.max-e.min)*100+'%'));
   $('lvV').textContent=o.lv+(o.lv==1?' day':' days');$('atV').textContent=o.t+(o.t==1?' month':' months');$('feeV').textContent=o.fee+'%';
-  $('hfV').textContent='₹'+I(c.hire);
-  {const o=$('pt').selectedOptions[0];$('salHint').innerHTML=o.dataset.sal?'Industry average for '+o.textContent+': <b>₹'+I(+o.dataset.sal)+'</b>':'Enter the average salary for this role';}
+    {const o=$('pt').selectedOptions[0];$('salHint').innerHTML=o.dataset.sal?'Industry average for '+o.textContent+': <b>₹'+I(+o.dataset.sal)+'</b>':'Enter the average salary for this role';}
   $('aL').innerHTML=row('Staff','',I(n))+items.map(x=>row(x[0],x[1],L(x[2]))).join('')+row('Cost per staff','',L(W));
   $('bL').innerHTML=row('Staff','',I(n))+row('Salary','Same as permanent staff',L(S))+row('Jobizo service fee',o.fee+'% of salary',L(fee))
     +[['Not your cost'],['Not your cost'],['Jobizo replaces the staff'],['Jobizo handles hiring'],['Jobizo covers the gap']].map((x,i)=>row(items[i+1][0],x[0],z(items[i+1][2]),1)).join('')+row('Cost per staff','',L(J));
